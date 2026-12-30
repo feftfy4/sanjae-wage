@@ -172,6 +172,14 @@ body[data-area="C"] .primary:hover{background:#0a6068}
 #dialogBody .traceRow{font-size:.9rem}.auditPanel .line span{overflow-wrap:anywhere}
 @media(max-width:600px){.mathHelp{padding:13px 15px}.auditPanel .line{flex-wrap:wrap;gap:4px}.auditPanel .line b{white-space:normal;overflow-wrap:anywhere}.auditTitle{flex-wrap:wrap}}
 @media print{.mathHelp{padding:7pt 3pt;font-size:9pt}.mathHelp button,.methodLink{display:none}.auditPanel{break-inside:auto}}
+.statement{border-color:#cbd6ef}.statement .auditTitle{background:#f7f9ff}
+.projection{display:flex;flex-wrap:wrap;padding:18px 24px 14px;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.projection small{display:block;margin-bottom:4px;font-size:.85rem;color:#53617d;font-weight:600}
+.projection strong{color:#303cb5;font-size:1.72rem;font-weight:740;letter-spacing:-.045em}.projection b{font-size:1.08rem;color:#233457}
+.projection strong,.projection b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.statement .detail .line:last-child{padding-bottom:14px}
+@media(max-width:600px){.projection{padding:14px 15px}.projection strong{font-size:1.46rem}.statement .detail .line b{max-width:100%}.statement .mathDetails .line{flex-wrap:wrap}}
+@media print{.projection{padding:6px 10px}.projection strong{font-size:15pt}.statement{break-inside:avoid}}
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4Mj0iLjg1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzYzNjhmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM3MzhjZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjEwIiBmaWxsPSJ1cmwoI2EpIi8+PGcgZmlsbD0id2hpdGUiPjxyZWN0IHg9IjcuNSIgeT0iMTguNSIgcng9IjEuOCIgd2lkdGg9IjUuMiIgaGVpZ2h0PSI5IiBvcGFjaXR5PSIuNjciLz48cmVjdCB4PSIxNS40IiB5PSIxMi44IiByeD0iMS44IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjE0LjciIG9wYWNpdHk9Ii44NSIvPjxyZWN0IHg9IjIzLjMiIHk9IjciIHJ4PSIxLjgiIHdpZHRoPSI1LjIiIGhlaWdodD0iMjAuNSIvPjwvZz48L3N2Zz4K" type="image/svg+xml">
 
 </head>
@@ -201,11 +209,11 @@ body[data-area="C"] .primary:hover{background:#0a6068}
 <label class="dayMode"><input type="checkbox" id="lastWork">마지막 근무일을 입력해 다음 날을 퇴직일로 사용</label>
 <p class="dateHelp" id="dateHelp" aria-live="polite" hidden></p></div>
 <div class="dateblock"><button type="button" id="today" class="bare mini">오늘</button><label>재해발생일 <small>해당 직업병의 최초 확인일</small><input type="date" id="end" required min="1971-01-01" max="2026-12-31"></label></div>
-<div class="policy"><b><i data-icon="trend"></i>전체 근로자 임금 증감률</b>기산일부터 1년이 지난 날마다 확인일까지 적용합니다. 2008년 7월 전은 과거 통계로 검산합니다.<button id="viewRates" class="bare" type="button">1973~2026년 계수와 산출 근거 보기</button></div>
+<div class="policy"><b><i data-icon="trend"></i>전체 근로자 임금 증감률</b>1년 단위 검산과 산정서 누적 검산을 함께 표시합니다. 누적 검산은 퇴직 후 최초 확인 건의 비교용 추정식입니다.<button id="viewRates" class="bare" type="button">1973~2026년 계수와 산출 근거 보기</button></div>
 <details class="options" id="more">
 <summary>공단 산정내역 대조 <small>선택</small></summary>
 <label>공단 적용 일액 <small>입력한 비교 단계 기준</small><input id="finalPay" class="money" inputmode="decimal" placeholder="결정서상 금액"></label>
-<label>공단 누적계수 <small>산정서에 기재된 경우</small><input id="factor" inputmode="decimal" placeholder="예) 1.2345"></label>
+<label>공단 누적계수 <small>배수 또는 % 기호 포함</small><input id="factor" maxlength="20" placeholder="예) 1.2345 또는 123.45%"></label>
 <label>연도별 공단 적용일과 일액<textarea id="ledger" rows="3" placeholder="2024-05-01 103,220.00&#10;2025-05-01 105,779.86"></textarea></label>
 <p>날짜와 금액만 입력하세요. 입력하신 공단 자료는 비교에만 쓰며 계산액이나 특례임금 선택에 영향을 주지 않습니다.</p>
 
@@ -230,7 +238,7 @@ body[data-area="C"] .primary:hover{background:#0a6068}
 </form>
 <form id="cpiForm" autocomplete="off" novalidate hidden>
 <label>기준 평균임금 <small>1일 기준</small><span class="entry"><input type="text" id="cBase" inputmode="decimal" class="money" placeholder="금액 입력" maxlength="17"><span>원</span></span></label>
-<button type="button" class="bare import" id="importC" hidden><i data-icon="copy"></i>직업병 계산 결과에서 금액 가져오기</button>
+<button type="button" class="bare import" id="importC" hidden><i data-icon="copy"></i>1년 단위 검산액 가져오기 · 특례 비교 전</button>
 <label>증감 기산일<input type="date" id="cStart" required min="2007-07-01" max="2026-12-31"></label>
 <div class="dateblock"><button type="button" id="cToday" class="bare mini">오늘</button><label>계산 기준일<input type="date" id="cEnd" required min="2007-07-01" max="2026-12-31"></label></div>
 <div class="policy"><b><i data-icon="bars"></i>소비자물가변동률</b>입력한 기간 전체를 물가 기준으로 계산합니다. 적용 대상과 기산일은 별도로 확인하세요.</div>
@@ -477,6 +485,84 @@ function parseDayRows(raw){
  return out;
 }
 const POLICIES={annual:'각 증감일에 직전 일액 × 연간 계수, 소수 셋째 자리 반올림'};
+// Independent statement comparison. Never reads reported factors, awards or case records.
+function statementProjection(start,end,base){
+ if(!dateCheck(start)||!dateCheck(end)||end<start||end<'2008-07-01'||yr(start)<1972||yr(end)>2026)return null;
+ if(end<anniversary(start,yr(start)+1))return null;
+ let n=1n,d=1n,transition='',steps=[];
+ const from=yr(start)+1,to=yr(end);
+ for(let y=from;y<=to;y++){
+  const old=y<2008||(y===2008&&end.slice(5)<'07-01');
+  let top,bottom;
+  if(old){
+   const raw=HISTORY[y];
+   check(raw&&raw[3]?.length===24&&raw[1]>0&&raw[2]>0,y+'년 원자료가 불완전합니다.');
+   const sum=xs=>xs.reduce((x,z)=>x+z,0);
+   check(sum(raw[3].slice(0,12))===raw[2]&&sum(raw[3].slice(12))===raw[1]&&ratio(raw[1],10000,raw[2])===RATES[y][1],y+'년 원자료를 확인하세요.');
+   top=raw[1];bottom=raw[2];
+  }else{
+   top=RATES[y]?.[0];bottom=10000;
+   check(Number.isSafeInteger(top)&&top>0,y+'년 고시계수를 확인하세요.');
+  }
+  const value=old?int(top)+' ÷ '+int(bottom):(top/10000).toFixed(4);
+  if(y===2008)transition='2008년 계수는 직업병 확인일이 '+(old?'상반기':'하반기')+'여서 '+value+' 적용을 가정했습니다.';
+  n*=BigInt(top);d*=BigInt(bottom);
+  steps.push([y+'년 · '+(old?'통계 원비율':'고시계수'),value]);
+ }
+ const units=divRound(n*10000n,d),pay=ratio(cents(base),units,10000)/100;
+ check(pay>0&&pay<1e12,'누적 검산액이 계산 범위를 벗어났습니다.');
+ return {start,end,from,to,base,units,pay,steps,transition};
+}
+function statementCheck(r,{kind,special,closure,benefit}){
+ if(r.method!=='wage'||kind==='dust'||r.series.some(x=>x.custom))return null;
+ const main=statementProjection(r.start,r.end,r.first);
+ if(!main)return null;
+ const closed=closure?statementProjection(closure.start,r.end,closure.unit):null;
+ if(closure&&!closed)return {main,unresolved:true};
+ const alt=closed?closed.pay:special;
+ let selected=alt==null?main.pay:Math.max(main.pay,alt);
+ let total=selected;
+ if(benefit!=='none')total=Math.min(268299,benefit==='upper'?selected:Math.max(82560,selected));
+ return {main,closed,alt,selected,total};
+}
+const factorView=v=>(v.units/10000).toFixed(4)+' ('+(v.units/100).toFixed(2)+'%)';
+const statementMethod='기산연도의 다음 해부터 확인연도까지 통계 원비율 또는 고시계수를 곱합니다. 누적계수는 소수 넷째 자리까지 반올림한 뒤 기초 일액에 곱하고, 결과를 1전까지 반올림합니다.';
+const statementCaution='최초 산정서와 비교하기 위한 추정식입니다. 공단 전산 명세로 확인되지 않았습니다.';
+function statementPanel(r,a){
+ const p=a.statement;
+ if(!p)return {html:'',text:[]};
+ const m=p.main,rows=[],push=(k,v)=>rows.push([k,v]);
+ const scope=v=>v.from===v.to?v.from+'년':v.from+'~'+v.to+'년';
+ const amountLine=v=>won(v.base)+' × '+(v.units/10000).toFixed(4)+' = '+won(v.pay);
+ push('기초 일액 증감 · '+scope(m),amountLine(m));
+ if(a.factorPay!=null)push('누적 검산 일액 − 입력 계수 적용액',signed(moneyDiff(m.pay,a.factorPay)));
+ if(p.closed){
+  push('휴폐업일 '+fmtDate(p.closed.start)+' · '+scope(p.closed),factorView(p.closed));
+  push('휴폐업 기준 특례 증감',amountLine(p.closed));
+ }else if(p.alt!=null)push('확인일 기준 특례임금',won(p.alt));
+ if(p.alt!=null)push('두 금액 중 높은 일액',won(p.selected)+(p.alt===m.pay?' · 동일':p.alt>m.pay?' · 특례':' · 증감'));
+ if(a.benefit!=='none'&&!p.unresolved)push('선택한 보상기준 적용 후',won(p.total));
+ const label=p.unresolved?'기초 일액 증감 후 · 특례 미비교':a.benefit!=='none'?'보상기준 적용 후':p.alt!=null?'특례 비교 후':a.kind==='exclude'?'특례 제외':'특례 비교 전';
+ const shown=p.unresolved?m.pay:p.total;
+ if(!p.unresolved){
+  push('누적 검산 − 1년 단위 검산',signed(moneyDiff(shown,a.chosen)));
+  if(a.inputPay!=null){
+   const gap=moneyDiff(shown,a.inputPay);
+   push('누적 검산 − 공단 입력액',gap?signed(gap):'0.00원 · 일치');
+  }
+ }
+ const warnings=[...new Set([m.transition,p.closed?.transition,p.unresolved?'휴폐업 후 1년 미만 구간의 누적 방식은 미확인입니다. 특례 비교와 한도 적용은 보류합니다.':'',m.from<=1982||p.closed?.from<=1982?'1982년까지 급여 항목이 다른 월이 있어 원자료 확인이 필요합니다.':''].filter(Boolean))];
+ const trace=(v,name)=>'<p><b>'+name+' · '+fmtDate(v.start)+' ~ '+fmtDate(v.end)+'</b></p>'+v.steps.map(pair=>line(...pair)).join('')+line('누적계수',factorView(v));
+ const heading='산정서 누적 검산';
+ const html='<section class="card auditPanel statement"><div class="auditTitle"><h2>'+heading+'</h2><span class="risk flag">추정식 · 대조용</span></div>'+
+ '<div class="projection"><div><small>'+label+'</small><strong>'+won(shown)+'</strong></div><div><small>기초 일액 누적계수</small><b>'+factorView(m)+'</b></div></div>'+
+ '<div class="detail">'+rows.map(pair=>line(...pair)).join('')+'</div>'+
+ '<div class="mathHelp">'+statementCaution+(warnings.length?'<p class="mathNote">'+warnings.join(' ')+'</p>':'')+'</div>'+
+ '<details class="mathDetails"><summary>누적계수 산식과 연도별 자료</summary><p>'+statementMethod+'</p><p>2007년까지 원자료의 분수값을 사용합니다. 2008년은 직업병 확인일의 월일을 기준으로 7월 1일 전이면 구기준 원비율, 그 이후면 고시계수를 쓰는 것으로 가정합니다. 2009년부터 전체 근로자 고시계수를 적용합니다. 연도별 일액을 확정하는 방식과 차이가 날 수 있습니다.</p>'+
+ trace(m,'근로기준법상 기초 일액')+(p.closed?trace(p.closed,'산재보험법상 휴폐업 특례'):'')+'<p>일반 증감이나 재요양에 사용하지 마세요. '+external(caseURL(407586),'공개 처분 사례')+' · '+external(caseURL(412060),'증감일 판단 판결')+'</p></details></section>';
+ const text=[heading+' · '+statementCaution,label+' '+won(shown),'기초 일액 누적계수 '+factorView(m),...rows.map(pair=>pair.join('　')),statementMethod,...warnings];
+ return {html,text};
+}
 function compareRecord(r,{finalPay='',factor='',spec='',kind='pending',ledger='',specTotal='',specDate='',specMonths='',specMode='direct',benefit='none'}={}){
  const info=[],issues=[],refRows=parseDayRows(ledger),hit=[];
  const put=(k,v)=>info.push([k,v]);
@@ -504,13 +590,17 @@ function compareRecord(r,{finalPay='',factor='',spec='',kind='pending',ledger=''
   const calc=r.current;
   let factorPay=null;
   if(factor){
+   const factorLabel=String(factor).trim();
+   const isPercent=factorLabel.endsWith('%');
+   factor=isPercent?factorLabel.slice(0,-1).trim():factorLabel;
    check(/^\d{1,4}(?:\.\d{1,10})?$/.test(factor)&&Number(factor)>0,'산정서에 적힌 누적계수를 소수 열째 자리까지 입력하세요.');
    const [whole,dec='']=factor.split('.');
-   factorPay=ratio(cents(r.first),BigInt(whole+dec),10n**BigInt(dec.length))/100;
+   factorPay=ratio(cents(r.first),BigInt(whole+dec),(isPercent?100n:1n)*10n**BigInt(dec.length))/100;
    check(factorPay>0,'누적계수 적용액이 0원입니다. 산정서를 확인하세요.');
-   put('산정서 기재 계수 '+factor+' 적용액 · 대조 전용',won(factorPay));
-   put('연도표 일액 − 기재 계수 적용액',signed(moneyDiff(calc,factorPay)));
-   if(factorPay!==calc)issues.push('산정서 계수로 계산한 값과 차이가 있습니다. 특례 비교에는 연도표의 증감 일액을 사용합니다.');
+   if(!isPercent&&Number(factor)>=100)issues.push('기호가 없어 배수로 비교했습니다. 백분율이라면 숫자 끝에 %를 붙여 주세요.');
+   put('산정서 기재 계수 '+factorLabel+(isPercent?'':'배')+' 적용액 · 대조 전용',won(factorPay));
+   put('1년 단위 일액 − 기재 계수 적용액',signed(moneyDiff(calc,factorPay)));
+   if(factorPay!==calc)issues.push('산정서 계수로 계산한 값과 차이가 있습니다. 이 표의 특례 비교에는 1년 단위 검산액을 사용합니다.');
   }
 
 
@@ -520,7 +610,7 @@ function compareRecord(r,{finalPay='',factor='',spec='',kind='pending',ledger=''
 
 
 
- let special=null;
+ let special=null,closure=null;
  if(kind==='dust'){
   check(r.end>='2010-11-21' && PNEU[yr(r.end)],'이 확인일은 진폐고시임금 자동 조회 범위 밖입니다. 해당 특례를 확인 후 직접 입력하세요.');
   special=PNEU[yr(r.end)];
@@ -555,6 +645,7 @@ function compareRecord(r,{finalPay='',factor='',spec='',kind='pending',ledger=''
   put('적용 임금총액 ÷ '+count+'일',won(pay)+' ÷ '+count+' = '+won(unit));
   special=unit;
   if(baseDay!==r.end){
+   closure={start:baseDay,unit};
    let alt=adjustment({base:unit,start:baseDay,end:r.end});
    special=alt.current;
    put('휴폐업일 '+fmtDate(baseDay)+'부터 '+(alt.series.length-1)+'회 증감',won(special));
@@ -581,9 +672,10 @@ function compareRecord(r,{finalPay='',factor='',spec='',kind='pending',ledger=''
   const paid=amount(finalPay);
   diff=moneyDiff(chosen,paid);
   put('공단 입력 일액',won(paid));put('비교액 − 공단 입력액',diff?signed(diff):'0.00원 · 금액 일치');
-  if(diff)issues.push('공단 입력액과 차이가 있어 기산일·특례·계수 및 반올림 단계를 확인하세요.');
+  if(diff)issues.push('1년 단위 검산액과 입력액에 차이가 있습니다. 기산일과 특례, 계수, 반올림을 확인하세요.');
  }
- return {factorPay,discrepancy:!!(refRows.size||hit.length||diff||(factorPay!=null&&factorPay!==calc)),calc,chosen,selected,special,diff,issues,info,rows:n>0||refRows.size>0,matched:n-hit.length,benefit,kind};
+ const statement=statementCheck(r,{kind,special,closure,benefit});
+ return {statement,inputPay:finalPay?amount(finalPay):null,factorPay,discrepancy:!!(refRows.size||hit.length||diff||(factorPay!=null&&factorPay!==calc)),calc,chosen,selected,special,diff,issues,info,rows:n>0||refRows.size>0,matched:n-hit.length,benefit,kind};
 }
 function peerReview(r,{status='unknown',earnings='',peers=''}={}){
  const info=[],put=(k,v)=>info.push([k,v]),unit=cents(r.daily);
@@ -717,7 +809,7 @@ const inquiry=`근로복지공단 귀중
 
 1. 제2021-23호 이후 개정을 포함한 현행 산정 지침, 업무처리 편람과 질의회시 중 직업병 확인 전 증감에 관한 부분
 2. 근로기준법상 기초 일액과 시행령 제25조제5항의 휴폐업 특례임금을 구분한 전산 계산 명세 중 최초 증감일, 만 1년 미만, 매년 적용일, 2월 29일 기산, 확인일 당일 포함 여부에 관한 부분
-3. 연도별 고시계수 또는 원자료의 적용 여부, 중간 일액·누적계수·최종 일액의 소수점 보유 자릿수와 반올림 시점, 2008년 7월 1일 전후 적용기준 및 과거 연도별 계수표
+3. 최초 확인 시 기산연도 다음 해부터 확인연도까지 누적하는지, 2008년 상·하반기를 구분하는 기준일, 연도별 고시계수 또는 원자료의 적용 여부, 중간 일액·누적계수·최종 일액의 소수점 보유 자릿수와 반올림 시점, 2008년 7월 1일 전후 적용기준 및 과거 연도별 계수표
 4. 위 산식이 나타난 다년간의 비식별 산정 예시 또는 전산 검증 예시 중 기산일, 확인일, 매회 증감일·계수·직전 일액·산출 일액 및 최종 비교액이 포함된 자료
 
 개인별 사건 자료, 전산 소스코드와 보안정보는 제외합니다. 비공개 사항이 섞여 있는 경우 공개 가능한 부분만 요청합니다.`;
@@ -728,12 +820,12 @@ function requestInfo(){
 function auditPanel(r){
  const a=r.audit||{info:[],issues:[],chosen:r.current,kind:'pending'};
  const ps=r.method==='cpi',old=r.series.some(x=>x.historical),n=r.series.length-1;
- const status=ps?'물가 비교 전용':a.discrepancy?'공단 내역과 차이':old?'과거 자료 대조 필요':a.diff===0?'입력 일액 일치':n>1?'중간 반올림 미확인':'공개 기준 검산';
- const header=ps?'물가 증감 계산 기준':'적용일과 계산 근거';
+ const status=ps?'물가 비교 전용':a.discrepancy?'입력 내역과 차이':old?'과거 자료 대조 필요':a.diff===0?'입력 일액 일치':n>1?'중간 반올림 미확인':'공개 기준 검산';
+ const header=ps?'물가 증감 계산 기준':'1년 단위 검산 · 적용일과 근거';
  const schedule=scheduleText(r);
  const note=n>1?'다년간 매회 일액을 1전까지 반올림하는 방식으로 검산했습니다. 공단의 중간 반올림 순서는 공개 자료에서 확인되지 않았습니다.':'';
  const law=ps?'소비자물가 비교 전용':'공단 지침 제2021-23호 Ⅳ.1 · 시행령 제25조제5항 준용 · 별표 2 제1호';
- const summary=ps?'입력한 구간의 물가 증감 비교':'공개 기준 검산액 · 공단 전산과 일치 여부 미확인';
+ const summary=ps?'입력한 구간의 물가 증감 비교':'1년 단위 검산액 · 공단 전산과 일치 여부 미확인';
  const meta=[summary,schedule,law,'계산 방식　'+POLICIES.annual,note,...a.info.map(pair=>pair.join('　')),...a.issues].filter(Boolean);
  const explain=n?`<span class="mathValue">${won(r.series[n-1].value)} × ${(r.series[n].rate/10000).toFixed(4)} = ${won(r.current)}</span> <small>마지막 증감일 기준</small>`:'증감일이 도래하지 않아 적용한 계수가 없습니다.';
  const units=ps?'소비자물가변동률':old?'과거 참고계수와 해당 기간의 임금 증감률':'전체 근로자 임금 증감률';
@@ -749,7 +841,7 @@ function auditPanel(r){
  const body=`<section class="card auditPanel"><div class="auditTitle"><h2>${header}</h2><span class="risk ${old||a.discrepancy||n>1?'flag':''}">${status}</span></div>
  <div class="mathHelp"><strong>${schedule}</strong>${explain}${note?`<p class="mathNote">${note}</p>`:''}${!ps&&r.end<'2008-07-01'?'<p class="mathNote">2008.7.1. 전 확인 건입니다. 당시 법령과 산정서를 우선 확인하세요.</p>':''}</div>
  ${a.info.length?`<div class="detail">${a.info.map(v=>line(...v)).join('')}</div>`:''}
- ${!ps&&(a.special!=null||a.benefit&&a.benefit!=='none')?`<div class="compare"><strong>특례·한도 비교 후 검산액</strong><b>${won(a.chosen)}</b></div>`:''}
+ ${!ps&&(a.special!=null||a.benefit&&a.benefit!=='none')?`<div class="compare"><strong>1년 단위 · 특례·한도 비교 후</strong><b>${won(a.chosen)}</b></div>`:''}
  ${a.issues.length?`<ul class="issues">${a.issues.map(t=>`<li>${attr(t)}</li>`).join('')}</ul>`:''}
  ${details}</section>`;
  return {body,meta};
@@ -841,7 +933,20 @@ function benchmarks(){
  <p>2002.12.31. 마지막 근무 → 2003.01.01. 퇴직 → 2004.08.24. 직업병 확인. 2004.01.01.에 한 번 증감했습니다. 퇴직 연도 계수를 추가하지 않았습니다.</p>
  <div class="mathHelp"><strong>${won(ref.base)} × ${(checkCase.series[1].rate/10000).toFixed(4)} = ${won(ref.actual)}</strong>특례임금 ${won(compared.special)}과 비교한 금액 ${won(compared.chosen)} · ${compared.chosen===ref.expected?'공단 기록과 일치':'재검토 필요'}</div>
  <p>2002년 통계임금 50,916.44원은 비교 자료입니다. 공단이 선정한 동종근로자 일액 50,000원을 기초로 사용했습니다. 이 사례만으로 다년간의 중간 반올림까지 검증할 수는 없습니다.</p>
- <h3>동일 산식으로 계산한 결과와 공개 기록</h3>
+ <h3>산정서 누적 검산과 공개 기록</h3>
+ <p>아래 금액은 공개 판결에 기재된 당초 처분을 검산한 결과입니다. 취소된 처분의 수치를 포함합니다. 법원이 이 계산 방식을 승인했다는 뜻은 아닙니다.</p>
+ <div class="scroll"><table><thead><tr><th>사건과 대조 구간</th><th>기초 일액</th><th>누적계수</th><th>검산액</th><th>기록상 일액</th></tr></thead><tbody>
+ ${[
+ ['2019구단64375',407586,'1998-07-01','2015-02-06',56434.94,139789.35],
+ ['2023구단50410',417048,'1990-01-29','2019-12-10',20233.88,162925.23],
+ ['2023구단50410',417048,'1990-01-29','2020-04-20',20233.88,170357.13]
+ ].map(([name,id,y,end,amt,target])=>{
+ const q=statementProjection(y,end,amt);
+ return '<tr><td class="caseRef">'+external(caseURL(id),name)+'<br>'+yr(y)+'년 ~ '+fmtDate(end)+'</td><td>'+numericPretty(amt)+'</td><td>'+(q.units/10000).toFixed(4)+'</td><td>'+numericPretty(q.pay)+'</td><td class="'+(q.pay===target?'hit':'miss')+'">'+numericPretty(target)+'</td></tr>';
+ }).join('')}</tbody></table></div>
+ <p>2023구단50410은 판결문에 적힌 업무상 질병 인정일을 비교용으로 썼습니다. 실제 사건에는 직업병 확인일을 확인해 입력하세요. 누적 계산은 기산연도만 사용합니다.</p>
+ <h3>1년 단위 검산과 공개 기록</h3>
+
  <p>판결문에 기재된 기초임금과 날짜를 입력하고, 모든 임금 사례에 동일한 연도별 계산을 적용했습니다. 기록상 일액은 계산이 끝난 뒤 비교합니다. 일반 증감·물가·재진단·종전 처분은 최초 직업병 확인과 구분하세요.</p>
 
  <div class="scroll"><table><thead><tr><th>사건과 대조 구간</th><th>기초 일액</th><th>기록상 일액</th><th>계산기</th><th>차이</th></tr></thead><tbody>
@@ -860,7 +965,7 @@ function benchmarks(){
 const numericPretty=n=>nf.format(n);
 
 function showAdj(r){
- const panel=auditPanel(r);
+ const panel=auditPanel(r),extra=statementPanel(r,r.audit||{});
  const {series,first,current,method,start,end,growth,change,notes}=r;
  const price=method==='cpi',sample=example[price?'C':'A'],source=price?null:transferred;
  const period=fmtDate(start)+' ~ '+fmtDate(end);
@@ -870,12 +975,12 @@ function showAdj(r){
  if(source?.review)hint=source.reason+' 기준입니다. '+hint;
  const print=`산정 조건　${period}　·　${METHOD[method]}　·　${series.length-1}회 증감`;
  const continuation=source?`<div class="notice">${icon('info')}<div>${source.review?'['+source.reason+'] ':''}${attr(source.peer?.why||'통계 일액')} 기준 · ${attr(source.sector)} / ${source.sex} / ${source.band} · ${attr(source.peer?.note||'')}<br>${source.ref}</div></div>`:'';
- r.text=[(sample?'[예시] ':'')+(price?'소비자물가 증감 비교':'직업병 평균임금 증감'),print,'최초 일급 '+won(first),(price?'물가 반영 일급 ':'확인일 기준 증감 검산액 · 특례 비교 전 ')+won(current),'증감액 '+signed(change)+' ('+pct(growth)+')',hint,...notes,source?.ref||'',...panel.meta,'비교용 · 보험급여 지급액은 별도 확인'].filter(Boolean).join('\n');
- r.csv=[['적용일','적용 기준','증감 계수','증감률(%)','증감액(원)',price?'물가 비교 일액(원)':'특례 비교 전 검산액(원)',price?'기준일':'재해발생일','증감 기준','구분','기초 임금 출처','검토 사항','반올림','입력한 공단 일액','차이(원)','특례·대조 기록'],...series.map((s,i)=>[s.date,s.kind,i?(s.rate/10000).toFixed(4):'',i?((s.rate-10000)/100).toFixed(2):'',numeric(s.delta),numeric(s.value),end,METHOD[method],sample?'예시':s.custom?'직접 입력':s.historical?(yr(s.date)<=1982?'초기 통계 환산 · 확인 필요':'구기준 재계산'):(source?.review?source.reason:price?'물가 비교':'공개 기준 검산용'),source?.ref||'직접 입력',i?'':notes.join(' '),POLICIES[r.rounding],s.record==null?'':numeric(s.record),s.gap==null?'':numeric(s.gap),i?'':panel.meta.join(' / ')])];
+ r.text=[(sample?'[예시] ':'')+(price?'소비자물가 증감 비교':'직업병 평균임금 증감'),print,'최초 일급 '+won(first),(price?'물가 반영 일급 ':'1년 단위 검산액 · 특례 비교 전 ')+won(current),'증감액 '+signed(change)+' ('+pct(growth)+')',hint,...notes,source?.ref||'',...panel.meta,...extra.text,'비교용 · 보험급여 지급액은 별도 확인'].filter(Boolean).join('\n');
+ r.csv=[['적용일','적용 기준','증감 계수','증감률(%)','증감액(원)',price?'물가 비교 일액(원)':'특례 비교 전 검산액(원)',price?'기준일':'재해발생일','증감 기준','구분','기초 임금 출처','검토 사항','반올림','입력한 공단 일액','차이(원)','특례·대조 기록'],...series.map((s,i)=>[s.date,s.kind,i?(s.rate/10000).toFixed(4):'',i?((s.rate-10000)/100).toFixed(2):'',numeric(s.delta),numeric(s.value),end,METHOD[method],sample?'예시':s.custom?'직접 입력':s.historical?(yr(s.date)<=1982?'초기 통계 환산 · 확인 필요':'구기준 재계산'):(source?.review?source.reason:price?'물가 비교':'공개 기준 검산용'),source?.ref||'직접 입력',i?'':notes.join(' '),POLICIES[r.rounding],s.record==null?'':numeric(s.record),s.gap==null?'':numeric(s.gap),i?'':[...panel.meta,...extra.text].join(' / ')])];
  return `<div class="printOnly">${print}${source?'<br>'+source.ref:''}</div>
- <section class="summary"><div class="sumtop"><div><div class="sumlabel">${price?"물가 반영 후 1일 평균임금":(series.some(t=>t.historical)?"과거 구간 포함 · 특례 비교 전 검산액":"확인일 기준 검산액 · 특례 비교 전")} ${checkMark()}</div><div class="amount">${nf.format(current)}<span>원</span></div><div class="period">${period}</div></div>${chart(series.map(s=>({value:s.value,caption:fmtDate(s.date),axis:yr(s.date)})))}</div>
- ${metrics([['최초 평균임금',won(first)],['총 증감액',signed(change)],['누적 증감률',icon('trend')+pct(growth)]])}</section>${panel.body}${continuation}${note(notes)}
- ${detailsTable('연도별 증감 내역',(series.length-1)+'회',['적용일','@적용 기준','계수','증감률','증감액(원)','평균임금(원)',...(r.audit?.rows?['공단(원)','차이(원)']:[])],rows,hint+' '+POLICIES[r.rounding]+' · '+ref76)}`;
+ <section class="summary"><div class="sumtop"><div><div class="sumlabel">${price?"물가 반영 후 1일 평균임금":"1년 단위 검산 · 특례 비교 전"} ${checkMark()}</div><div class="amount">${nf.format(current)}<span>원</span></div><div class="period">${period}</div></div>${chart(series.map(s=>({value:s.value,caption:fmtDate(s.date),axis:yr(s.date)})))}</div>
+ ${metrics([['최초 평균임금',won(first)],['총 증감액',signed(change)],['누적 증감률',icon('trend')+pct(growth)]])}</section>${extra.html}${panel.body}${continuation}${note(notes)}
+ ${detailsTable('1년 단위 증감 내역',(series.length-1)+'회',['적용일','@적용 기준','계수','증감률','증감액(원)','평균임금(원)',...(r.audit?.rows?['공단(원)','차이(원)']:[])],rows,hint+' '+POLICIES[r.rounding]+' · '+ref76)}`;
 }
 function showStat(r){
  const {sector,sex,sourceYear,months,band,m,b,daily,ref,low,high,limit,all,manual,notes}=r;
@@ -943,7 +1048,7 @@ function render(){
  <div class="steps">
  <div><b>1</b><div><strong>기초 일액과 기산일</strong><p>퇴직·휴폐업 등으로 제외되는 기간이 3개월 이상이면 그 첫날을 확인하세요. 마지막 근무일과 퇴직일이 하루 차이 나는 경우가 있습니다.</p><a href="#stats">임금구조통계 열기 →</a></div></div>
  <div><b>2</b><div><strong>확인일까지 1년이 지날 때마다 증감</strong><p>직전 일액에 해당 증감일의 임금 계수를 곱합니다. 진단연도에 증감일이 아직 오지 않았다면 그해 계수는 적용하지 않습니다. 최초 확인 이후의 증감은 별도입니다.</p><a href="${caseURL(412060)}" target="_blank" rel="noopener noreferrer">퇴직 후 진단 사례 · 서울고법 2020누64387 ↗</a></div></div>
- <div><b>3</b><div><strong>공단 산정서와 비교</strong><p>일액은 소수 셋째 자리에서 반올림합니다. 여러 해의 중간 반올림 순서는 공단 전산과 대조가 필요합니다. 2008년 7월 전 구간은 과거 통계를 쓴 참고액입니다.</p></div></div>
+ <div><b>3</b><div><strong>산정서 누적 검산</strong><p>퇴직 후 난청 등 최초 확인 건은 기산연도 다음 해부터 확인연도까지 누적한 추정액도 표시합니다. 2008년 7월 이후 확인되고 1년 이상 지난 건이 대상입니다. ‘특례임금과 비교’를 열면 특례 산출액도 함께 검산할 수 있습니다.</p></div></div>
  </div><div class="mathHelp">공단 지침 제2021-23호 · 시행령 제25조제5항 준용<br>${askLink}</div></section>`;return;}
  $('result').innerHTML=page()==='S'?showStat(r):showAdj(r);
  $('copy').disabled=$('print').disabled=false;
@@ -1058,12 +1163,15 @@ const laws='https://www.law.go.kr/LSW/lsInfoR.do?chrClsCd=010202&efYd=20260701&l
 function rules(){
  dialog('산정 기준',`<h3>퇴직 후 최초로 확인된 직업병 · 2026.12.30 검토</h3>
  <p>${external(guidelineUrl,'근로복지공단 지침 제2021-23호')} Ⅳ.1에서 근로기준법상 기초임금은 퇴직일 또는 휴폐업일부터 확인일까지 ${external(law2,'시행령 제25조제5항')}과 ${external(methodUrl,'별표 2 제1호')}를 준용합니다. 진폐 외 해당 직업병의 휴폐업 특례는 퇴직일과 별개로 휴폐업일을 기준으로 산정합니다.</p>
- <h3>계산 순서</h3>
+ <h3>1년 단위 검산 순서</h3>
  <p>① 기산일로부터 1년이 지날 때마다 그날의 계수를 적용합니다. 직업병 확인일이 증감 당일이면 해당 계수를 포함합니다. ${external(caseURL(412060),'서울고법 2020누64387')}은 2003.1.1.부터 2004.8.24.까지 1회만 증감한 공단 처분을 인정했습니다.</p>
  <p>② 증감일이 속하는 해를 Y라고 할 때, 현행 연간 임금계수는 (Y−2년 7월~Y−1년 6월의 월평균 임금총액 합계) ÷ (Y−3년 7월~Y−2년 6월의 같은 합계)입니다. 전체 근로자를 기준으로 계수를 소수 다섯째 자리에서 반올림합니다. 사이트는 해당 기간의 고시계수를 사용합니다.</p>
  <p>③ 직전 일액 × 연간 계수로 새 일액을 계산해 0.01원까지 반올림합니다. ${external(regURL,ref76)}에서 일반 증감은 1년마다, 평균임금은 소수 셋째 자리에서 반올림하도록 정합니다.</p>
- <div class="mathHelp"><strong>추가 확인이 필요한 부분</strong>공단이 확인 전 장기 환산에서 매년 일액을 반올림하는지, 마지막에 처리하는지까지 명시한 전산 명세는 확인하지 못했습니다. 이 사이트는 매회 반올림한 검산액을 표시합니다. 사건별 절사·연도 추가·누적계수 역산은 적용하지 않습니다.<br>${askLink}</div>
+ <div class="mathHelp"><strong>추가 확인이 필요한 부분</strong>공단이 확인 전 장기 환산에서 매년 일액을 반올림하는지, 마지막에 처리하는지까지 명시한 전산 명세는 확인하지 못했습니다. 1년 단위 검산에서는 매회 일액을 반올림합니다. 입력한 공단 금액이나 누적계수는 계산 결과를 바꾸지 않습니다.<br>${askLink}</div>
  <p>④ 기초임금의 증감액을 구한 뒤 적용 대상이면 확인일 기준 특례임금과 비교합니다. 재진단·재요양·사망일을 최초 확인일로 입력하지 마세요. 재요양이나 기존 수급 이력이 있는 경우 적용 법령과 급여 종류를 확인하세요.</p>
+ <h3>산정서 누적 검산 · 추정식</h3>
+ <p>${statementMethod} 퇴직일과 휴폐업일은 별도로 계산합니다. 2007년까지는 통계 원비율, 2009년부터는 전체 근로자 고시계수를 씁니다. 2008년을 거치는 경우 직업병 확인일의 월일이 7월 1일 전이면 2008년 상반기의 원비율, 이후면 하반기 고시계수를 적용한다고 가정합니다.</p>
+ <p>최초 확인일이 2008년 7월 1일 이후이고 기산일부터 1년 이상 경과한 구간을 대상으로 합니다. 1972년 계수 직접 입력 건, 진폐고시임금 선택 건은 누적 검산에서 제외합니다. 확인일 이후 증감·재요양·진폐 사건에는 사용하지 마세요. 이 산식으로 연도별 실제 증감일이나 공단의 공식 계산 순서를 확정할 수 없습니다.</p>
  <p>${external(transitionUrl,'시행령 부칙 제20875호 제2조·제4조')}에서 2008.7.1. 이후 증감 사유 발생 여부와 직업병 신규 확인 여부를 구분합니다. 과거 구간은 아래 참고계수 산정 범위를 확인하세요.</p>
 
 
@@ -1179,7 +1287,7 @@ $('importC').onclick=()=>{
  imported={current:prior.current,end:prior.end};
  $('cBase').value=nf.format(prior.current);$('cStart').value=$('cEnd').value='';
  example.C=false;results.C=null;render();
- blank('직업병 산정액을 가져왔습니다. 물가 증감 기산일과 계산 기준일을 입력하세요.');
+ blank('1년 단위 검산액을 가져왔습니다. 물가 증감 기산일과 계산 기준일을 입력하세요.');
  $('cStart').focus();
 };
 $('sample').onclick=()=>{initial(true,page());compute()};
